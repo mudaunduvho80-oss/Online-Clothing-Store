@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}Shop | RØMEX{% endblock %}{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <div class="breadcrumb">HOME / SHOP</div>
+        <h1>Our Collection</h1>
+        <p>Find your perfect fit.</p></div></section>
+        <section class="section">
+            <div class="container">
+                <form class="toolbar" method="get">
+                    <select name="category">
+                        <option value="">All categories</option>{% for c in categories %}
+                        <option value="{{ c }}" {% if c==category %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+                        <select name="sort"><option value="newest" {% if sort=='newest' %}selected{% endif %}>Newest first</option>
+                            <option value="price_asc" {% if sort=='price_asc' %}selected{% endif %}>Price: low to high</option>
+                            <option value="price_desc" {% if sort=='price_desc' %}selected{% endif %}>Price: high to low</option></select>
+                            <button class="btn">Apply</button></form>
+                            <div class="product-grid">{% for p in products %}
+                                <article class="product-card">
+                                    <a class="product-image" href="{{ url_for('product',product_id=p.id) }}">
+                                <img src="{{ url_for('static',filename=p.image if p.image.startswith('uploads/') else 'products/'+p.image) }}" alt="{{ p.name }}"></a>
+                                <div class="product-info"><h3>{{ p.name }}</h3>
+                                    <div class="price">{{ money(p.price) }}</div>
+                                    <p class="muted">{{ p.category }} · {{ p.stock }} available</p>
+                                    <a class="btn" href="{{ url_for('product',product_id=p.id) }}">View product</a></div></article>{% else %}
+                                    <p>No products found.</p>{% endfor %}</div></div></section>{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}Home | RØMEX{% endblock %}{% block content %}
+<section class="hero">
+    <div class="container hero-content">
+        <div class="eyebrow">Premium streetwear collection</div>
+        <h1>RØMEX.<br><span>Wear the vibe.</span></h1>
+        <p>Everyday essentials. Standout streetwear. Find your fit and make your statement.</p>
+        <a class="btn" href="{{ url_for('shop') }}">SHOP THE COLLECTION →</a></div></section>
+        <section class="section"><div class="container">
+            <div class="section-head"><div>
+                <div class="eyebrow">Fresh drops</div>
+                <h2>New arrivals</h2></div>
+                <a href="{{ url_for('shop') }}">View collection →</a></div>
+                <div class="product-grid">{% for p in products %}
+                    <article class="product-card">
+                        <a class="product-image" href="{{ url_for('product',product_id=p.id) }}">
+                            <img src="{{ url_for('static',filename=p.image if p.image.startswith('uploads/') else 'products/'+p.image) }}" alt="{{ p.name }}"></a>
+                            <div class="product-info"><h3>{{ p.name }}</h3>
+                                <div class="price">{{ money(p.price) }}</div>
+                                <a class="btn" href="{{ url_for('product',product_id=p.id) }}">View product</a></div></article>{% endfor %}</div></div></section>{% endblock %}

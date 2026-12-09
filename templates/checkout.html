@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}Checkout | RØMEX{% endblock %}{% block content %}
+<section class="section">
+    <div class="container">
+        <h1>Delivery details</h1>
+        <p>Your order total is <strong>{{ money(total) }}</strong>. No card or banking details are collected on this demo store.</p>
+        <form class="form-card" method="post">
+            <label>Full name *</label>
+            <input name="full_name" value="{{ current_user.name }}" required>
+            <label>Email</label>
+            <input value="{{ current_user.email }}" disabled>
+            <label>Phone *</label>
+            <input name="phone" required>
+            <label>House number and street *</label>
+            <input name="address" required>
+            <label>City or town *</label>
+            <input name="city" required>
+            <label>Province *</label>
+            <select name="province" required>
+                <option value="">Choose province</option>{% for p in ['Eastern Cape','Free State','Gauteng','KwaZulu-Natal','Limpopo','Mpumalanga','Northern Cape','North West','Western Cape'] %}
+                <option>{{ p }}</option>{% endfor %}</select>
+                <label>Delivery instructions</label>
+                <textarea name="notes" rows="3"></textarea>
+                <h3>Items</h3>{% for p,q,sub in items %}
+                <p>{{ p.name }} × {{ q }} — {{ money(sub) }}</p>
+                {% endfor %}<button class="btn">PLACE ORDER</button></form></div></section>{% endblock %}

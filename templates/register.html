@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Register | RØMEX{% endblock %}
+{% block content %}
+<main class="auth-wrap">
+  <div class="auth-image"><div><div class="eyebrow">Join the movement</div><h2>Your style.<br>Your identity.</h2><p>Become part of the RØMEX community.</p></div></div>
+  <div class="auth-form"><form class="form-card" method="post">
+    <div class="eyebrow">Create an account</div><h1>Register</h1>
+    <div class="field"><label for="name">Full name</label><input id="name" name="name" placeholder="Your full name" required autocomplete="name"></div>
+    <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email"></div>
+    <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" placeholder="Your phone number" autocomplete="tel"></div>
+    <div class="field"><label for="password">Password (at least 8 characters)</label><input id="password" name="password" type="password" placeholder="Create a password" minlength="8" required autocomplete="new-password"></div>
+    <button class="btn" type="submit">CREATE ACCOUNT</button>
+    <p class="muted">Already registered? <a href="{{ url_for('login') }}"><strong>Login</strong></a></p>
+  </form></div>
+</main>
+{% endblock %}

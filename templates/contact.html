@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Contact | RØMEX{% endblock %}{% block content %}
+<section class="section">
+    <div class="container">
+        <h1>Contact us</h1>
+        <p>Have a question about an order or product? Send us a message.</p>
+        <form class="form-card" method="post">
+            <label>Full name</label>
+            <input name="name" required>
+            <label>Email address</label>
+            <input name="email" type="email" required>
+            <label>How can we help?</label>
+            <textarea name="message" rows="5" required></textarea>
+            <button class="btn">SEND MESSAGE</button></form>
+            <p class="muted">This demo form displays a confirmation but does not send email yet.</p></div></section>{% endblock %}

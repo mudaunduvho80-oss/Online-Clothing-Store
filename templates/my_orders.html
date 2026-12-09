@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}My orders | RØMEX{% endblock %}{% block content %}
+<section class="section"><div class="container">
+    <h1>My orders</h1>{% for o in orders %}
+    <div class="panel"><h3>#ROMEX-{{ '%04d'|format(o.id) }}</h3>
+        <p>{{ o.created[:10] }} · {{ money(o.total) }} · {{ o.status }}</p></div>{% else %}
+        <p>You have not placed any orders yet.</p>{% endfor %}</div></section>{% endblock %}

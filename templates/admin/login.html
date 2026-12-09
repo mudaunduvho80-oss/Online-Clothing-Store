@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Administrator Login | RØMEX{% endblock %}
+{% block content %}
+<main class="auth-wrap">
+  <div class="auth-image"><div><div class="eyebrow">RØMEX administration</div><h2>Store control.<br>One place.</h2><p>Manage products, customers and orders.</p></div></div>
+  <div class="auth-form"><form class="form-card" method="post">
+    <div class="eyebrow">Restricted access</div><h1>Administrator login</h1>
+    <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="Admin email" required autocomplete="username"></div>
+    <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" placeholder="Password" required autocomplete="current-password"></div>
+    <button class="btn" type="submit">LOGIN TO DASHBOARD</button>
+    <p class="muted"><a href="{{ url_for('home') }}">← Back to store</a></p>
+  </form></div>
+</main>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Cart | RØMEX{% endblock %}{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <h1>Your Shopping Cart</h1>
+    </div>
+</section>
+<section class="section">
+    <div class="container cart-layout">
+        <div class="panel">{% if items %}
+            <form method="post" action="{{ url_for('update_cart') }}">{% for item in items %}
+                <div class="cart-item">
+                    <img src="{{ url_for('static',filename=item.product.image if item.product.image.startswith('uploads/') else 'products/'+item.product.image) }}">
+                    <div><h3>{{ item.product.name }}</h3><strong>{{ money(item.product.price) }}</strong>
+                        <p>Subtotal: {{ money(item.subtotal) }}</p></div>
+                        <input class="quantity" type="number" name="{{ item.product.id }}" value="{{ item.quantity }}" min="0" max="{{ item.product.stock }}">
+                        <button class="btn" formaction="{{ url_for('remove_cart',product_id=item.product.id) }}" formmethod="post">Remove</button></div>{% endfor %}
+                        <button class="btn">Update cart</button></form>{% else %}<div class="empty"><h3>Your cart is empty</h3>
+                            <a class="btn" href="{{ url_for('shop') }}">Start shopping</a></div>{% endif %}</div>{% if items %}<aside class="summary">
+                                <h3>Order summary</h3><div class="summary-line"><span>Subtotal</span><strong>{{ money(total) }}</strong></div>
+                                <div class="summary-line total"><span>Total</span><strong>{{ money(total) }}</strong></div><a class="btn" href="{{ url_for('checkout') }}">PROCEED TO CHECKOUT</a>
+                                <p class="muted">Sign in is required before checkout. Payment is arranged separately with the store.</p></aside>{% endif %}</div></section>{% endblock %}

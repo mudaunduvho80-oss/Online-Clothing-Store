@@ -1,0 +1,1 @@
+{% extends "admin/base.html" %}{% block content %}<h1>Reports</h1><div class="stats"><div class="stat-card"><span>Orders placed</span><strong>{{ count }}</strong></div><div class="stat-card"><span>Order value excluding cancelled orders</span><strong>{{ money(revenue) }}</strong></div></div>{% endblock %}
