@@ -35,7 +35,7 @@ def init_db():
             ("Oversized Graphic Tee","Oversized graphic streetwear tee.","T-Shirts",329,20,"Shop5.jpeg"),
             ("RØMEX New Drop","A fresh addition to the collection.","More",399,10,"New1.jpeg")]
             c.executemany("INSERT INTO products(name,description,category,price,stock,image,created) VALUES(?,?,?,?,?,?,?)",[(a,b,d,e,f,g,datetime.now().isoformat()) for a,b,d,e,f,g in rows])
-        email=os.environ.get("ADMIN_EMAIL","admin@romex").lower()
+        email=os.environ.get("ADMIN_EMAIL","mudaunduvho@admin").lower()
         pw=os.environ.get("ADMIN_PASSWORD","12345678")
         if not c.execute("SELECT id FROM users WHERE email=?",(email,)).fetchone():
             c.execute("INSERT INTO users(name,email,phone,password,created) VALUES(?,?,?,?,?)",("RØMEX Administrator",email,"",generate_password_hash(pw),datetime.now().isoformat()))
@@ -211,7 +211,7 @@ def admin_login():
     if request.method=="POST":
         email=request.form.get("email","").lower().strip()
         with db() as c: u=c.execute("SELECT * FROM users WHERE email=?",(email,)).fetchone()
-        if u and check_password_hash(u["password"],request.form.get("password","")) and email==os.environ.get("ADMIN_EMAIL","admin@romex.co.za").lower():
+        if u and check_password_hash(u["password"],request.form.get("password","")) and email==os.environ.get("ADMIN_EMAIL","mudaunduvho@admin").lower():
             session["admin"]=True; return redirect(url_for("admin_dashboard"))
         flash("Invalid administrator credentials.")
     return render_template("admin/login.html")
